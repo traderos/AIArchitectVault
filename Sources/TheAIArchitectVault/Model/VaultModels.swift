@@ -57,4 +57,39 @@ extension VaultResource {
         }
         return parts.joined(separator: "\n")
     }
+
+    /// Decode a `vault_resources/{documentID}` document without `FirebaseFirestoreSwift`.
+    init?(firestoreData data: [String: Any], documentID: String) {
+        let trimmedId = (data["id"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let id = (trimmedId?.isEmpty == false) ? trimmedId! : documentID
+
+        guard let title = data["title"] as? String, !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return nil
+        }
+
+        guard
+            let categoryRaw = data["category"] as? String,
+            let category = VaultCategory(rawValue: categoryRaw)
+        else {
+            return nil
+        }
+
+        let summary = (data["summary"] as? String) ?? ""
+        guard let content = data["content"] as? String else { return nil }
+
+        let tags = (data["tags"] as? [String]) ?? []
+        let linkURL = (data["linkURL"] as? String).flatMap(URL.init(string:))
+        let videoEmbedURL = (data["videoEmbedURL"] as? String).flatMap(URL.init(string:))
+
+        self.init(
+            id: id,
+            title: title,
+            category: category,
+            summary: summary,
+            content: content,
+            tags: tags,
+            linkURL: linkURL,
+            videoEmbedURL: videoEmbedURL
+        )
+    }
 }

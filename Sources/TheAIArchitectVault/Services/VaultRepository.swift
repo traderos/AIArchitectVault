@@ -1,7 +1,6 @@
 import Foundation
 import FirebaseAuth
 import FirebaseFirestore
-import FirebaseFirestoreSwift
 
 /// Local-first repository: seed data from `VaultData` is always available; Firestore documents in
 /// `vault_resources/{id}` override matching IDs once authenticated.
@@ -33,7 +32,7 @@ final class VaultRepository {
 
                 var next: [String: VaultResource] = [:]
                 for doc in documents {
-                    if let resource = try? doc.data(as: VaultResource.self) {
+                    if let resource = VaultResource(firestoreData: doc.data(), documentID: doc.documentID) {
                         next[resource.id] = resource
                     }
                 }

@@ -20,12 +20,13 @@ let package = Package(
                 .product(name: "FirebaseAuth", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseCore", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseFirestore", package: "firebase-ios-sdk"),
-                .product(name: "FirebaseFirestoreSwift", package: "firebase-ios-sdk"),
                 .product(name: "GoogleSignIn", package: "GoogleSignIn-iOS"),
             ],
             path: "Sources/TheAIArchitectVault",
             resources: [
-                .process("Resources"),
+                // Do not bundle `Info.plist` here — SwiftPM forbids it as a resource. Configure URL types
+                // (e.g. Google Sign-In `REVERSED_CLIENT_ID`) in Xcode: target → Info, or a generated Info.plist path.
+                .copy("Resources/GoogleService-Info.plist"),
             ]
         ),
     ]
