@@ -1,0 +1,305 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0445E13C9ED50E1082345B1B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 695C1AEB148304E9CB1719AC /* Theme.swift */; };
+		06DAABA6A313E1245C8A06B5 /* FeatureToggleRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85256EC242DB44C48E10EE65 /* FeatureToggleRow.swift */; };
+		20AED3B88554BC7FBBC07BE7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 434E5539F71F3F4650DCCE6D /* Assets.xcassets */; };
+		23C1F9B54179EC5C1006AAD8 /* ProgressRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F462FD1E6BFB33621855B72 /* ProgressRingView.swift */; };
+		442153D035EECAD359B74A15 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7EFF14101846F7CE6EA866C0 /* LaunchScreen.storyboard */; };
+		49DA3C2C9BD5691F9ACA5EB0 /* AuditModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9414E40DF978B2E7B1D09C1 /* AuditModels.swift */; };
+		5175C2066B4601B387D19C80 /* AuditTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB3E6C7E79F5CBD5B613FE3C /* AuditTab.swift */; };
+		5AE0878D4C27EBA57AF75901 /* StudioTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15042870860F4D6480F88F01 /* StudioTab.swift */; };
+		6C759E675E7B380DB1462405 /* CloudSyncTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C54C134717465E41F9AD9F /* CloudSyncTab.swift */; };
+		7FE9A85754ABD89DFA64B5A5 /* PromptVaultTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30F87FBD315C891F88CB229 /* PromptVaultTab.swift */; };
+		86217F7F5F536920D9812A2C /* RequirementCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D004236730FCFBA7BC9F575D /* RequirementCard.swift */; };
+		A069FC840907EF986DA30B53 /* VibeLaunchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A52AA74555C2152C2576CB /* VibeLaunchApp.swift */; };
+		AFE3D07199FAFE1FC6921464 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB235D44889F14131ADA1393 /* MainTabView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		06F010CE02BD8B21F8DB4A67 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		07A52AA74555C2152C2576CB /* VibeLaunchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeLaunchApp.swift; sourceTree = "<group>"; };
+		0E75588B0347278A8525AD39 /* VibeLaunch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VibeLaunch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		15042870860F4D6480F88F01 /* StudioTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioTab.swift; sourceTree = "<group>"; };
+		434E5539F71F3F4650DCCE6D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		695C1AEB148304E9CB1719AC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		7F462FD1E6BFB33621855B72 /* ProgressRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRingView.swift; sourceTree = "<group>"; };
+		85256EC242DB44C48E10EE65 /* FeatureToggleRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureToggleRow.swift; sourceTree = "<group>"; };
+		AF56282E6285722FEAB93E69 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B3C54C134717465E41F9AD9F /* CloudSyncTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncTab.swift; sourceTree = "<group>"; };
+		BB235D44889F14131ADA1393 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		D004236730FCFBA7BC9F575D /* RequirementCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequirementCard.swift; sourceTree = "<group>"; };
+		D30F87FBD315C891F88CB229 /* PromptVaultTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptVaultTab.swift; sourceTree = "<group>"; };
+		D9414E40DF978B2E7B1D09C1 /* AuditModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditModels.swift; sourceTree = "<group>"; };
+		EB3E6C7E79F5CBD5B613FE3C /* AuditTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditTab.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		034AD668370B6B36DD1083B0 = {
+			isa = PBXGroup;
+			children = (
+				195719D34A21175A6125EDB7 /* VibeLaunch */,
+				76BFC626361C06E895F07EDC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		037F16D7E94287A9F566F48A /* PromptVault */ = {
+			isa = PBXGroup;
+			children = (
+				D30F87FBD315C891F88CB229 /* PromptVaultTab.swift */,
+			);
+			path = PromptVault;
+			sourceTree = "<group>";
+		};
+		0545283AD7DDE86AAEC6B588 /* CloudSync */ = {
+			isa = PBXGroup;
+			children = (
+				B3C54C134717465E41F9AD9F /* CloudSyncTab.swift */,
+			);
+			path = CloudSync;
+			sourceTree = "<group>";
+		};
+		195719D34A21175A6125EDB7 /* VibeLaunch */ = {
+			isa = PBXGroup;
+			children = (
+				434E5539F71F3F4650DCCE6D /* Assets.xcassets */,
+				AF56282E6285722FEAB93E69 /* Info.plist */,
+				7EFF14101846F7CE6EA866C0 /* LaunchScreen.storyboard */,
+				F7847D350337031F484EB9DB /* App */,
+				3E3F4FF1108ACBE765012285 /* Models */,
+				45188F6D39872EC97FBCD244 /* Screens */,
+			);
+			path = VibeLaunch;
+			sourceTree = "<group>";
+		};
+		2BDE3ACF9BD0E2FA35674940 /* Audit */ = {
+			isa = PBXGroup;
+			children = (
+				EB3E6C7E79F5CBD5B613FE3C /* AuditTab.swift */,
+				85256EC242DB44C48E10EE65 /* FeatureToggleRow.swift */,
+				7F462FD1E6BFB33621855B72 /* ProgressRingView.swift */,
+				D004236730FCFBA7BC9F575D /* RequirementCard.swift */,
+			);
+			path = Audit;
+			sourceTree = "<group>";
+		};
+		345E22FE964661DCAA690493 /* Studio */ = {
+			isa = PBXGroup;
+			children = (
+				15042870860F4D6480F88F01 /* StudioTab.swift */,
+			);
+			path = Studio;
+			sourceTree = "<group>";
+		};
+		3E3F4FF1108ACBE765012285 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D9414E40DF978B2E7B1D09C1 /* AuditModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		45188F6D39872EC97FBCD244 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				2BDE3ACF9BD0E2FA35674940 /* Audit */,
+				0545283AD7DDE86AAEC6B588 /* CloudSync */,
+				037F16D7E94287A9F566F48A /* PromptVault */,
+				345E22FE964661DCAA690493 /* Studio */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		76BFC626361C06E895F07EDC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0E75588B0347278A8525AD39 /* VibeLaunch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F7847D350337031F484EB9DB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BB235D44889F14131ADA1393 /* MainTabView.swift */,
+				695C1AEB148304E9CB1719AC /* Theme.swift */,
+				07A52AA74555C2152C2576CB /* VibeLaunchApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EB81816CCAFFE8B17A797CB5 /* VibeLaunch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C11D18D4D937643B39D8C9F8 /* Build configuration list for PBXNativeTarget "VibeLaunch" */;
+			buildPhases = (
+				073E1DF4539603C699798C4A /* Sources */,
+				A9AE24F4A4E3CD64692F3B8F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VibeLaunch;
+			packageProductDependencies = (
+			);
+			productName = VibeLaunch;
+			productReference = 0E75588B0347278A8525AD39 /* VibeLaunch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D7E687643E482E95B656DF4C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = 7F7FF567C2D673D4503FC856 /* Build configuration list for PBXProject "VibeLaunch" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 034AD668370B6B36DD1083B0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EB81816CCAFFE8B17A797CB5 /* VibeLaunch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A9AE24F4A4E3CD64692F3B8F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20AED3B88554BC7FBBC07BE7 /* Assets.xcassets in Resources */,
+				442153D035EECAD359B74A15 /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		073E1DF4539603C699798C4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				49DA3C2C9BD5691F9ACA5EB0 /* AuditModels.swift in Sources */,
+				5175C2066B4601B387D19C80 /* AuditTab.swift in Sources */,
+				6C759E675E7B380DB1462405 /* CloudSyncTab.swift in Sources */,
+				06DAABA6A313E1245C8A06B5 /* FeatureToggleRow.swift in Sources */,
+				AFE3D07199FAFE1FC6921464 /* MainTabView.swift in Sources */,
+				23C1F9B54179EC5C1006AAD8 /* ProgressRingView.swift in Sources */,
+				7FE9A85754ABD89DFA64B5A5 /* PromptVaultTab.swift in Sources */,
+				86217F7F5F536920D9812A2C /* RequirementCard.swift in Sources */,
+				5AE0878D4C27EBA57AF75901 /* StudioTab.swift in Sources */,
+				0445E13C9ED50E1082345B1B /* Theme.swift in Sources */,
+				A069FC840907EF986DA30B53 /* VibeLaunchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		7EFF14101846F7CE6EA866C0 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				06F010CE02BD8B21F8DB4A67 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		193D0439527F922F8F064558 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = VibeLaunch/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.vibelaunch;
+			};
+			name = Debug;
+		};
+		224EAF74594ED22B8A9DAA3D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = VibeLaunch/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.vibelaunch;
+			};
+			name = Release;
+		};
+		7D2923BE6750EB017441D7F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = VibeLaunch;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D3F6126FBDA4C19D1584498D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = VibeLaunch;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7F7FF567C2D673D4503FC856 /* Build configuration list for PBXProject "VibeLaunch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3F6126FBDA4C19D1584498D /* Debug */,
+				7D2923BE6750EB017441D7F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C11D18D4D937643B39D8C9F8 /* Build configuration list for PBXNativeTarget "VibeLaunch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				193D0439527F922F8F064558 /* Debug */,
+				224EAF74594ED22B8A9DAA3D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D7E687643E482E95B656DF4C /* Project object */;
+}
