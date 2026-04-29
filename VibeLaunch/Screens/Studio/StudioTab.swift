@@ -1,6 +1,7 @@
 import SwiftUI
 import PhotosUI
 import Photos
+import UniformTypeIdentifiers
 import UIKit
 
 struct StudioTab: View {
@@ -81,7 +82,7 @@ struct StudioTab: View {
     private var imageInputSection: some View {
         Section("Image Input") {
             PhotosPicker(selection: $selectedItems, maxSelectionCount: 20, matching: .images) {
-                Label(sourceImages.isEmpty ? "Import Screenshots" : "Replace Screenshots", systemImage: "photo.badge.plus")
+                Label(sourceImages.isEmpty ? "Choose from Photos" : "Replace Selection", systemImage: "photo.on.rectangle.angled")
                     .foregroundStyle(Theme.neonBlue)
             }
 
@@ -216,22 +217,49 @@ struct StudioTab: View {
     }
 
     private func loadImages(from items: [PhotosPickerItem]) {
-        Task {
+        Task { @MainActor in
             var loaded: [UIImage] = []
             for item in items {
-                guard let data = try? await item.loadTransferable(type: Data.self),
-                      let image = UIImage(data: data) else {
-                    continue
+                if let image = await loadUIImage(from: item) {
+                    loaded.append(image)
                 }
-                loaded.append(image)
             }
             guard !loaded.isEmpty else {
-                errorMessage = "Couldn't load selected image."
+                errorMessage = "Couldn't load the selected photos. Try picking JPEG/PNG, or pick one image at a time."
                 return
             }
             sourceImages = loaded
             renderedImagesByTask = [:]
             outputURLs = []
+            selectedItems = []
+        }
+    }
+
+    /// Loads UIImage from picker: `Data` works for most formats; `NSItemProvider` covers HEIC and edge cases.
+    private func loadUIImage(from item: PhotosPickerItem) async -> UIImage? {
+        if let data = try? await item.loadTransferable(type: Data.self),
+           let image = UIImage(data: data) {
+            return image
+        }
+        return await withCheckedContinuation { continuation in
+            let provider = item.itemProvider
+            if provider.canLoadObject(ofClass: UIImage.self) {
+                provider.loadObject(ofClass: UIImage.self) { object, _ in
+                    continuation.resume(returning: object as? UIImage)
+                }
+                return
+            }
+            if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+                provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
+                    guard let data else {
+                        continuation.resume(returning: nil)
+                        return
+                    }
+                    continuation.resume(returning: UIImage(data: data))
+                }
+                return
+            }
+            continuation.resume(returning: nil)
         }
     }
 
@@ -283,10 +311,11 @@ struct StudioTab: View {
     }
 
     private func makeExportURLs(images: [UIImage], taskTitle: String) -> [URL] {
-        images.enumerated().compactMap { index, image in
+        let runId = UUID().uuidString.prefix(8)
+        return images.enumerated().compactMap { index, image in
             guard let data = image.jpegData(compressionQuality: 0.95) else { return nil }
             let safeName = taskTitle.replacingOccurrences(of: " ", with: "-").lowercased()
-            let filename = "\(safeName)-\(index + 1).jpg"
+            let filename = "\(safeName)-\(runId)-\(index + 1).jpg"
             let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
             try? data.write(to: tempURL, options: .atomic)
             return tempURL
@@ -299,45 +328,46 @@ struct StudioTab: View {
         saveToPhotos(images: allImages)
     }
 
+    /// Saving new assets only — use `.addOnly` so iOS shows “Add Photos Only” (matches Info.plist add key).
     private func saveToPhotos(images: [UIImage]) {
-        let currentStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        let currentStatus = PHPhotoLibrary.authorizationStatus(for: .addOnly)
         switch currentStatus {
         case .authorized, .limited:
             commitPhotoSave(images)
         case .notDetermined:
-            PHPhotoLibrary.requestAuthorization(for: .readWrite) { newStatus in
+            PHPhotoLibrary.requestAuthorization(for: .addOnly) { newStatus in
                 DispatchQueue.main.async {
                     if newStatus == .authorized || newStatus == .limited {
                         commitPhotoSave(images)
                     } else {
-                        errorMessage = "Photos permission was denied. Enable Photos access in Settings to save exports."
+                        errorMessage = "Photos access was denied. In Settings → VibeLaunch → Photos, choose “Add Photos Only” or “All Photos.”"
                     }
                 }
             }
         case .denied, .restricted:
-            errorMessage = "Photos permission is disabled. Open iOS Settings and allow Photos access for this app."
+            errorMessage = "Photos access is off. Open Settings → VibeLaunch → Photos and allow adding photos."
         @unknown default:
             errorMessage = "Unknown Photos permission state."
         }
     }
 
     private func requestPhotosPermission() {
-        let currentStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        let currentStatus = PHPhotoLibrary.authorizationStatus(for: .addOnly)
         switch currentStatus {
         case .authorized, .limited:
-            infoMessage = "Photos access already granted."
+            infoMessage = "Photos access is ready. You can save exports to your library."
         case .notDetermined:
-            PHPhotoLibrary.requestAuthorization(for: .readWrite) { newStatus in
+            PHPhotoLibrary.requestAuthorization(for: .addOnly) { newStatus in
                 DispatchQueue.main.async {
                     if newStatus == .authorized || newStatus == .limited {
-                        infoMessage = "Photos permission granted."
+                        infoMessage = "You can now save converted screenshots to Photos."
                     } else {
-                        errorMessage = "Photos permission denied. Enable Photos access in Settings."
+                        errorMessage = "Photos access denied. Enable it in Settings → VibeLaunch → Photos."
                     }
                 }
             }
         case .denied, .restricted:
-            errorMessage = "Photos permission is disabled. Open iOS Settings and allow Photos access for this app."
+            errorMessage = "Photos access is off. Open Settings → VibeLaunch → Photos."
         @unknown default:
             errorMessage = "Unknown Photos permission state."
         }

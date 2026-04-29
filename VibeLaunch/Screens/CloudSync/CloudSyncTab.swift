@@ -1,10 +1,25 @@
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 
 struct CloudSyncTab: View {
     @EnvironmentObject private var store: AppStateStore
     @State private var isRefreshing = false
     @State private var copiedPrompt: String?
+    @State private var isImportingP8 = false
+    @State private var importedP8Filename: String?
+    @State private var showManualKeyPaste = false
+
+    private var p8ImportTypes: [UTType] {
+        var types: [UTType] = [.plainText, .utf8PlainText]
+        if let p8 = UTType(filenameExtension: "p8") {
+            types.insert(p8, at: 0)
+        }
+        if let pem = UTType(filenameExtension: "pem") {
+            types.append(pem)
+        }
+        return types
+    }
 
     private let cloudSyncPrompts: [(title: String, body: String)] = [
         (
@@ -63,9 +78,29 @@ struct CloudSyncTab: View {
                         .textInputAutocapitalization(.never)
                     TextField("Key ID", text: $store.keyId)
                         .textInputAutocapitalization(.never)
-                    SecureField("Private key (.p8 PEM)", text: $store.privateKeySnippet)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled(true)
+
+                    Button {
+                        isImportingP8 = true
+                    } label: {
+                        Label("Import Private Key (.p8)", systemImage: "doc.badge.arrow.up")
+                            .foregroundStyle(Theme.neonBlue)
+                    }
+
+                    if let importedP8Filename {
+                        Text("Last imported: \(importedP8Filename)")
+                            .font(.caption)
+                            .foregroundStyle(Theme.successGreen)
+                    }
+
+                    DisclosureGroup(isExpanded: $showManualKeyPaste) {
+                        SecureField("Paste .p8 PEM (optional)", text: $store.privateKeySnippet)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled(true)
+                    } label: {
+                        Text("Paste key manually instead")
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.subtitleGray)
+                    }
 
                     HStack {
                         Button("Save Key Securely") {
@@ -78,6 +113,7 @@ struct CloudSyncTab: View {
 
                         Button("Remove Saved Key") {
                             store.removeSavedCloudCredentials()
+                            importedP8Filename = nil
                         }
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.red)
@@ -149,6 +185,49 @@ struct CloudSyncTab: View {
                 guard store.builds.isEmpty else { return }
                 await refresh()
             }
+            .fileImporter(
+                isPresented: $isImportingP8,
+                allowedContentTypes: p8ImportTypes,
+                allowsMultipleSelection: false
+            ) { result in
+                switch result {
+                case .success(let urls):
+                    guard let url = urls.first else { return }
+                    importP8Key(from: url)
+                case .failure(let error):
+                    store.cloudSyncError = error.localizedDescription
+                }
+            }
+        }
+    }
+
+    private func importP8Key(from url: URL) {
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer {
+            if accessing {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+
+        do {
+            let data = try Data(contentsOf: url)
+            guard let text = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !text.isEmpty else {
+                store.cloudSyncError = "Could not read the file as text. Try a UTF-8 .p8 file."
+                return
+            }
+            let looksLikePEM = text.contains("BEGIN PRIVATE KEY") || text.contains("BEGIN RSA PRIVATE KEY")
+            guard looksLikePEM else {
+                store.cloudSyncError = "This file doesn’t look like a PEM private key. App Store Connect keys usually start with -----BEGIN PRIVATE KEY-----."
+                return
+            }
+
+            store.privateKeySnippet = text
+            importedP8Filename = url.lastPathComponent
+            store.cloudSyncError = nil
+            store.saveCloudCredentials()
+        } catch {
+            store.cloudSyncError = error.localizedDescription
         }
     }
 

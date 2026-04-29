@@ -26,6 +26,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>VibeLaunch saves converted App Store screenshots to your photo library when you tap Save All to Photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>VibeLaunch needs access to your photo library so you can pick screenshots to convert and save exports.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
